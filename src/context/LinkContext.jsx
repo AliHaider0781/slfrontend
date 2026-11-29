@@ -1,5 +1,6 @@
 import { useAuth } from "@clerk/react";
 import { createContext, useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 
 export const LinkContext = createContext();
 
@@ -33,16 +34,13 @@ export function LinkProvider({ children }) {
         if (!token) {
           throw new Error("Token does not exist!");
         }
-        const response = await fetch(
-          "https://shortly-backend-phi.vercel.app/links",
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
+        const response = await fetch(`${API_BASE_URL}/links`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
@@ -50,16 +48,13 @@ export function LinkProvider({ children }) {
         const enrichedLinks = await Promise.all(
           linkData.map(async ({ id, url, code, created_at }) => {
             const getStats = async () => {
-              const response = await fetch(
-                `https://shortly-backend-phi.vercel.app/stats/${code}`,
-                {
-                  method: "GET",
-                  headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`,
-                  },
+              const response = await fetch(`${API_BASE_URL}/stats/${code}`, {
+                method: "GET",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
                 },
-              );
+              });
               if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
               }

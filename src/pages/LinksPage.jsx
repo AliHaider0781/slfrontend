@@ -1,5 +1,6 @@
 import { Globe, Link2, TrendingUp, Calendar } from "lucide-react";
 import { useLink } from "../hooks/useLink";
+import API_BASE_URL from "../api";
 
 function LinksPage() {
   const { links, isLoading, error } = useLink();
@@ -76,7 +77,7 @@ function LinksPage() {
                   </td>
                   <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 text-(--teal) underline">
                     <a
-                      href={`https://shortly-backend-phi.vercel.app/${code}`}
+                      href={`${API_BASE_URL}/${code}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

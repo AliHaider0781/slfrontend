@@ -9,6 +9,7 @@ import {
 import { useLink } from "../hooks/useLink";
 import { useEffect, useState } from "react";
 import { useAuth } from "@clerk/react";
+import API_BASE_URL from "../api";
 
 function DashboardPage() {
   const [newLink, setNewLink] = useState("");
@@ -44,7 +45,7 @@ function DashboardPage() {
     return typeof value === "object" && value !== null && !Array.isArray(value);
   };
 
-  const postEndpoint = "https://shortly-backend-phi.vercel.app/links";
+  const postEndpoint = `${API_BASE_URL}/links`;
 
   const createNewLink = async (url) => {
     try {
@@ -213,7 +214,7 @@ function DashboardPage() {
                       </td>
                       <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 text-(--teal) underline">
                         <a
-                          href={`https://shortly-backend-phi.vercel.app/${code}`}
+                          href={`${API_BASE_URL}/${code}`}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
