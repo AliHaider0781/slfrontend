@@ -9,7 +9,7 @@ import {
 import { useLink } from "../hooks/useLink";
 import { useEffect, useState } from "react";
 import { useAuth } from "@clerk/react";
-import API_BASE_URL from "../api";
+import API_BASE_URL from "../api/api";
 import convertToDate from "../utils/convertToDate";
 
 function DashboardPage() {

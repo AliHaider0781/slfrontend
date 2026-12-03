@@ -1,6 +1,6 @@
 import { Globe, Link2, TrendingUp, Calendar } from "lucide-react";
 import { useLink } from "../hooks/useLink";
-import API_BASE_URL from "../api";
+import API_BASE_URL from "../api/api";
 import convertToDate from "../utils/convertToDate";
 
 function LinksPage() {

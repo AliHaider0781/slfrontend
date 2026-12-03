@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLink } from "../hooks/useLink";
 import {
   ResponsiveContainer,
@@ -8,9 +9,11 @@ import {
   Tooltip,
   Bar,
 } from "recharts";
+import convertToDate from "../utils/convertToDate";
 
 function AnalyticsPage() {
   const { links, isLoading, error } = useLink();
+  const [selectedLink, setSelectedLink] = useState("");
 
   const formattedLinks = links.map(
     ({ id, url, code, created_at, clicks, clickData }) => ({
@@ -73,6 +76,10 @@ function AnalyticsPage() {
 
   const clickData = labeledClickActivity;
 
+  const selectedLinkData = formattedLinks.find((link) =>
+    link.code == selectedLink ? link : null,
+  );
+
   return (
     <div className="h-screen w-full m-0 bg-(--white)">
       <div className="w-full flex flex-col gap-4 px-6 py-2">
@@ -109,14 +116,13 @@ function AnalyticsPage() {
             </div>
           </div>
         </div>
-        <div className=" w-full flex flex-col gap-2 items-start rounded-md p-6 bg-(--teal)">
+        <div className=" w-full flex flex-col gap-2 items-start rounded-md p-6">
           <h1 className="text-2xl font-bold">Click Activity</h1>
           <div className="w-full h-80 flex flex-col justify-center items-center p-10 border-2 rounded-md gap-4">
             <h1 className="text-2xl font-bold">Clicks — Last 7 Days</h1>
 
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
-                style={{ outline: "none" }}
                 data={clickData}
                 margin={{
                   top: 5,
@@ -140,8 +146,38 @@ function AnalyticsPage() {
             <p className="text-lg font-semibold">
               Select a link to inspect its performance
             </p>
-            <div className="flex flex-col p-10 border-2 rounded-md">
-              <p className="text-sm font-medium">Select a short link</p>
+            <div className="flex flex-col p-10 border-2 rounded-md text-(--text-black)">
+              <label className="text-sm font-medium">Select a short link</label>
+              <select
+                value={selectedLink}
+                name="links"
+                id="links"
+                onChange={(e) => setSelectedLink(e.target.value)}
+              >
+                <option value="" disabled>
+                  -- Select a Link --
+                </option>
+
+                {formattedLinks.length > 0 ? (
+                  formattedLinks.reverse().map(({ id, url, code }) => (
+                    <option key={id} value={code}>
+                      {url}
+                    </option>
+                  ))
+                ) : (
+                  <option> No links yet.</option>
+                )}
+              </select>
+              {selectedLinkData && (
+                <div>
+                  <p>Short Code: {selectedLinkData.code}</p>
+                  <p>Original URL: {selectedLinkData.url}</p>
+                  <p>Total Clicks: {selectedLinkData.clicks}</p>
+                  <p>
+                    Creation Date: {convertToDate(selectedLinkData.createdAt)}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

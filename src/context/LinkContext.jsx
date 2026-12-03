@@ -1,6 +1,6 @@
 import { useAuth } from "@clerk/react";
 import { createContext, useState, useEffect } from "react";
-import API_BASE_URL from "../api";
+import API_BASE_URL from "../api/api";
 
 export const LinkContext = createContext();
 
