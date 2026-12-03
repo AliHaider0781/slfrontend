@@ -1,6 +1,7 @@
 import { Globe, Link2, TrendingUp, Calendar } from "lucide-react";
 import { useLink } from "../hooks/useLink";
 import API_BASE_URL from "../api";
+import convertToDate from "../utils/convertToDate";
 
 function LinksPage() {
   const { links, isLoading, error } = useLink();
@@ -88,7 +89,7 @@ function LinksPage() {
                     {clicks}
                   </td>
                   <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
-                    {createdAt}
+                    {convertToDate(createdAt)}
                   </td>
                 </tr>
               ))

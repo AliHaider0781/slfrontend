@@ -10,6 +10,7 @@ import { useLink } from "../hooks/useLink";
 import { useEffect, useState } from "react";
 import { useAuth } from "@clerk/react";
 import API_BASE_URL from "../api";
+import convertToDate from "../utils/convertToDate";
 
 function DashboardPage() {
   const [newLink, setNewLink] = useState("");
@@ -137,7 +138,7 @@ function DashboardPage() {
               {isLoading
                 ? "Loading..."
                 : error
-                  ? "Unable to load analytics"
+                  ? "Unable to load"
                   : isObject(topLink)
                     ? `/${topLink.code}`
                     : "No Links Yet"}
@@ -225,7 +226,7 @@ function DashboardPage() {
                         {clicks}
                       </td>
                       <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
-                        {createdAt}
+                        {convertToDate(createdAt)}
                       </td>
                     </tr>
                   ))
