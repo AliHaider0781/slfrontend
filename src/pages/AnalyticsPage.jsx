@@ -10,6 +10,7 @@ import {
   Bar,
 } from "recharts";
 import convertToDate from "../utils/convertToDate";
+import API_BASE_URL from "../api/api";
 
 function AnalyticsPage() {
   const { links, isLoading, error } = useLink();
@@ -76,9 +77,36 @@ function AnalyticsPage() {
 
   const clickData = labeledClickActivity;
 
-  const selectedLinkData = formattedLinks.find((link) =>
-    link.code == selectedLink ? link : null,
+  const selectedLinkData = formattedLinks.find(
+    (link) => link.code === selectedLink,
   );
+
+  const clickedData = selectedLinkData
+    ? selectedLinkData.clickData.map(
+        ({ referrer, id, link_id, clicked_at, user_agent }) => {
+          return {
+            id: id,
+            linkId: link_id,
+            clickedAt: clicked_at,
+            referrer: referrer,
+            userAgent: user_agent,
+          };
+        },
+      )
+    : [];
+
+  const recentClicks = formattedLinks.flatMap((link) =>
+    link.clickData.map((click) => {
+      return {
+        ...click,
+        code: link.code,
+      };
+    }),
+  );
+
+  const sortedRecentClicks = recentClicks
+    .toSorted((a, b) => new Date(b.clicked_at) - new Date(a.clicked_at))
+    .slice(0, 10);
 
   return (
     <div className="h-screen w-full m-0 bg-(--white)">
@@ -99,7 +127,13 @@ function AnalyticsPage() {
               </div>
               <div>
                 <h2 className="text-lg font-medium">Active Links</h2>
-                <h1 className="text-lg font-semibold">{totalLinks}</h1>
+                <h1 className="text-lg font-semibold">
+                  {isLoading
+                    ? "Loading..."
+                    : error
+                      ? "Unable to load analytics"
+                      : totalLinks}
+                </h1>
               </div>
             </div>
             <div className="flex flex-col gap-2">
@@ -149,17 +183,18 @@ function AnalyticsPage() {
             <div className="flex flex-col p-10 border-2 rounded-md text-(--text-black)">
               <label className="text-sm font-medium">Select a short link</label>
               <select
+                className="outline-2 rounded-sm p-2 m-2"
                 value={selectedLink}
                 name="links"
                 id="links"
                 onChange={(e) => setSelectedLink(e.target.value)}
               >
                 <option value="" disabled>
-                  -- Select a Link --
+                  Select a link to view its analytics.
                 </option>
 
                 {formattedLinks.length > 0 ? (
-                  formattedLinks.reverse().map(({ id, url, code }) => (
+                  formattedLinks.toReversed().map(({ id, url, code }) => (
                     <option key={id} value={code}>
                       {url}
                     </option>
@@ -168,26 +203,144 @@ function AnalyticsPage() {
                   <option> No links yet.</option>
                 )}
               </select>
-              {selectedLinkData && (
-                <div>
-                  <p>Short Code: {selectedLinkData.code}</p>
-                  <p>Original URL: {selectedLinkData.url}</p>
-                  <p>Total Clicks: {selectedLinkData.clicks}</p>
-                  <p>
-                    Creation Date: {convertToDate(selectedLinkData.createdAt)}
-                  </p>
-                </div>
-              )}
+              <div className="w-full flex gap-8">
+                {selectedLinkData && (
+                  <div>
+                    <p>
+                      Short Link:
+                      <a
+                        className="underline"
+                        href={`${API_BASE_URL}/${selectedLinkData.code}`}
+                      >
+                        https://shortly.com/{selectedLinkData.code}
+                      </a>
+                    </p>
+                    <p>
+                      Original URL:
+                      <a className="underline" href={`${selectedLinkData.url}`}>
+                        {selectedLinkData.url}
+                      </a>
+                    </p>
+                    <p>Total Clicks: {selectedLinkData.clicks}</p>
+                    <p>
+                      Creation Date: {convertToDate(selectedLinkData.createdAt)}
+                    </p>
+                  </div>
+                )}
+                {selectedLinkData && clickedData.length > 0 ? (
+                  <table className="w-fit border-separate border-spacing-0 border-2 rounded-md overflow-hidden border-(--border-gray) shadow-lg">
+                    <thead>
+                      <tr className="bg-(--bg-nav)">
+                        <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                          <div className="flex items-center gap-2 ">
+                            Referrer
+                          </div>
+                        </th>
+                        <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                          <div className="flex items-center gap-2 ">
+                            User Agent
+                          </div>
+                        </th>
+                        <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                          <div className="flex items-center gap-2 ">
+                            Clicked At
+                          </div>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="font-medium">
+                      {clickedData.map(
+                        ({ id, referrer, clickedAt, userAgent }) => (
+                          <tr key={id} className="group">
+                            <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 underline">
+                              {referrer}
+                            </td>
+                            <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
+                              {userAgent}
+                            </td>
+                            <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
+                              {convertToDate(clickedAt)}
+                            </td>
+                          </tr>
+                        ),
+                      )}
+                    </tbody>
+                  </table>
+                ) : (
+                  selectedLinkData && (
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td
+                            colSpan={3}
+                            className="p-6 text-center text-(--slate-gray)"
+                          >
+                            No clicks recorded yet.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  )
+                )}
+              </div>
             </div>
           </div>
         </div>
         <div className="w-full flex flex-col gap-2 items-start rounded-md p-6 bg-(--teal) text-(--white)">
           <div className="w-full flex flex-col gap-2">
-            <p className="text-lg font-semibold">
-              Recent click records will appear here.
-            </p>
+            <h1 className="text-2xl font-bold">Recent Click Activity.</h1>
             <div className="flex flex-col p-10 border-2 rounded-md">
-              <p className="text-sm font-medium">Click records</p>
+              <table className="w-fit border-separate border-spacing-0 border-2 rounded-md overflow-hidden border-(--border-gray) shadow-lg">
+                <thead>
+                  <tr className="bg-(--bg-nav)">
+                    <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                      <div className="flex items-center gap-2 ">Short Link</div>
+                    </th>
+                    <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                      <div className="flex items-center gap-2 ">Referrer</div>
+                    </th>
+                    <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                      <div className="flex items-center gap-2 ">User Agent</div>
+                    </th>
+                    <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                      <div className="flex items-center gap-2 ">Clicked At</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="font-medium">
+                  {sortedRecentClicks.length > 0 ? (
+                    sortedRecentClicks.map(
+                      ({ id, referrer, clicked_at, user_agent, code }) => (
+                        <tr key={id} className="group">
+                          <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 underline">
+                            <a
+                              href={`${API_BASE_URL}/${code}`}
+                            >{`${API_BASE_URL}/${code}`}</a>
+                          </td>
+                          <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 underline">
+                            {referrer}
+                          </td>
+                          <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
+                            {user_agent}
+                          </td>
+                          <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
+                            {convertToDate(clicked_at)}
+                          </td>
+                        </tr>
+                      ),
+                    )
+                  ) : (
+                    <tr>
+                      <td
+                        colSpan={4}
+                        className="p-6 text-center text-(--slate-gray)"
+                      >
+                        No clicks activity yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

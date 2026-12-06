@@ -205,7 +205,7 @@ function DashboardPage() {
               ) : formattedLinks.length > 0 ? (
                 formattedLinks
                   .slice(-5)
-                  .reverse()
+                  .toReversed()
                   .map(({ id, url, code, createdAt, clicks }) => (
                     <tr key={id} className="group">
                       <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 underline">
