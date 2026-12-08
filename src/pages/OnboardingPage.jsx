@@ -3,62 +3,69 @@ import { SignInButton, SignUpButton } from "@clerk/react";
 function OnboardingPage() {
   return (
     <div
-      className="h-screen w-full flex flex-col"
+      className="min-h-dvh w-full flex flex-col"
       style={{ fontFamily: "var(--font-sans)" }}
     >
-      <header className="sticky top-0 z-50 w-full flex justify-between items-center px-8 py-2.5 bg-(--white) text-(--slate) border-b border-(--border-gray) shadow-xs">
-        <a href="/" className="text-2xl font-bold flex gap-1">
+      <header className="h-19 shrink-0 w-full flex justify-between items-center px-5 sm:px-8 lg:px-12 bg-(--white) border-b border-(--border-gray)">
+        <a href="/" className="shrink-0">
           <img
-            width="136"
-            height="136"
+            className="w-32 sm:w-36 h-auto"
             src="/assets/shortly-logo.png"
-            alt="link"
+            alt="Shortly"
           />
         </a>
-        <div className="flex items-center gap-4">
+
+        <div className="flex items-center gap-2 sm:gap-5">
           <SignInButton mode="redirect">
-            <button className="px-4 py-2 text-(--slate) font-semibold transition duration-300 hover:text-(--teal)">
+            <button className="px-3 sm:px-4 py-2 text-sm sm:text-base font-semibold text-(--slate-gray) transition-colors hover:text-(--teal)">
               Sign In
             </button>
           </SignInButton>
+
           <SignUpButton mode="redirect">
-            <button className="px-4 py-2 text-(--slate) font-semibold transition duration-300 hover:text-(--teal)">
+            <button className="px-4 sm:px-6 py-2.5 text-sm sm:text-base font-semibold rounded-md bg-(--teal) text-(--white) transition-colors hover:opacity-90">
               Sign Up
             </button>
           </SignUpButton>
         </div>
       </header>
-      <main className="h-screen w-full bg-[url('/assets/hero-bg-main.jpg')] bg-cover bg-center overflow-hidden flex justify-center items-center p-4">
-        <div className="flex flex-col gap-8 justify-center items-center bg-(--white) p-12 rounded-md w-2xl border border-(--border-gray) shadow-2xl">
-          <div className="flex flex-col gap-6 items-center p-2 m-2 text-center">
-            <div className="text-2xl font-bold flex gap-1">
-              <img
-                width="156"
-                height="156"
-                src="/assets/shortly-logo.png"
-                alt="link"
-              />
-            </div>
-            <h1 className="text-4xl font-extrabold text-(--slate)">
-              Simply Your Links. <br /> Amplify Your Reach.
+
+      <main className="relative flex-1 min-h-[calc(100dvh-76px)] w-full flex items-center justify-center px-4 py-8 sm:px-8 lg:px-12 bg-[url('/assets/hero-bg-main.jpg')] bg-cover bg-center">
+        <div className="absolute inset-0 bg-black/10" />
+
+        <section className="relative w-full max-w-5xl flex flex-col items-center justify-center gap-6 sm:gap-7 lg:gap-6 px-5 py-8 sm:px-10 sm:py-10 lg:px-16 lg:py-9 bg-(--white) rounded-lg border border-(--border-gray) shadow-xl">
+          <img
+            className="w-28 sm:w-32 h-auto"
+            src="/assets/shortly-logo.png"
+            alt="Shortly"
+          />
+
+          <div className="w-full flex flex-col items-center text-center gap-3 sm:gap-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-(--text-black)">
+              Simply Your Links.
+              <br />
+              <span className="text-(--teal)">Amplify Your Reach.</span>
             </h1>
-            <p className="text-sm font-medium text-(--slate-gray)">
-              Create, track, and manage your shortened URL's with ease.
+
+            <p className="max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-(--slate-gray)">
+              Create, track, and manage your shortened URLs with ease.
             </p>
           </div>
-          <div className="flex items-center gap-4">
+
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch justify-center gap-3 sm:gap-4 pt-1">
             <SignInButton mode="redirect">
-              <button className="px-16 py-3.5 border-2 border-(--teal) transition duration-300 rounded-md hover:bg-(--teal) hover:text-(--white) text-(--slate) font-bold">
+              <button className="w-full sm:w-52 px-8 py-3.5 border-2 border-(--teal) rounded-md text-(--teal) font-bold transition-colors hover:bg-(--teal) hover:text-(--white)">
                 Sign In
               </button>
             </SignInButton>
+
             <SignUpButton mode="redirect">
-              <button className="px-16 py-3.5 border-2 border-(--teal) bg-(--teal) transition duration-300 rounded-md hover:bg-(--white) hover:text-(--slate) text-(--white) font-bold">
+              <button className="w-full sm:w-52 px-8 py-3.5 border-2 border-(--teal) rounded-md bg-(--teal) text-(--white) font-bold transition-colors hover:bg-transparent hover:text-(--teal)">
                 Get Started
               </button>
             </SignUpButton>
           </div>
-        </div>
+        </section>
       </main>
     </div>
   );

@@ -12,3 +12,8 @@
   --bg-nav: #e2e8eb;
   --text-black: #000;
 }
+
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
