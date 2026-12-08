@@ -218,6 +218,7 @@ function DashboardPage() {
                           href={`${API_BASE_URL}/${code}`}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => refresh()}
                         >
                           https://shortly.com/{code}
                         </a>

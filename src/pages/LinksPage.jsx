@@ -1,10 +1,10 @@
-import { Globe, Link2, TrendingUp, Calendar } from "lucide-react";
+import { Globe, Link2, TrendingUp, Calendar, Link } from "lucide-react";
 import { useLink } from "../hooks/useLink";
 import API_BASE_URL from "../api/api";
 import convertToDate from "../utils/convertToDate";
 
 function LinksPage() {
-  const { links, isLoading, error } = useLink();
+  const { links, isLoading, error, refresh } = useLink();
 
   const formattedLinks = links.map(({ id, url, code, created_at, clicks }) => ({
     id,
@@ -21,8 +21,9 @@ function LinksPage() {
           <tr>
             <th
               colSpan={4}
-              className="p-4 text-left border-b-2 border-(--border-gray) text-2xl"
+              className="flex gap-2 items-center p-4 text-left border-b-2 border-(--border-gray) text-2xl"
             >
+              <Link size="24px" strokeWidth="3" />
               All Links
             </th>
           </tr>
@@ -81,6 +82,7 @@ function LinksPage() {
                       href={`${API_BASE_URL}/${code}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => refresh()}
                     >
                       https://shortly.com/{code}
                     </a>

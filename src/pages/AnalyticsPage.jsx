@@ -9,7 +9,16 @@ import {
   Tooltip,
   Bar,
 } from "recharts";
+import {
+  Link,
+  MousePointer2,
+  ChartNoAxesColumnIncreasing,
+  Trophy,
+  Minus,
+  ChartNoAxesCombined,
+} from "lucide-react";
 import convertToDate from "../utils/convertToDate";
+import parseUserAgent from "../utils/parseUserAgent";
 import API_BASE_URL from "../api/api";
 
 function AnalyticsPage() {
@@ -111,49 +120,72 @@ function AnalyticsPage() {
   return (
     <div className="h-screen w-full m-0 bg-(--white)">
       <div className="w-full flex flex-col gap-4 px-6 py-2">
-        <div className="w-full flex flex-col gap-2 items-start rounded-md p-6 bg-(--teal) text-(--white)">
-          <h1 className="text-2xl font-bold">Analytics Overview</h1>
-          <div className="w-full rounded-md p-2 flex flex-col gap-6 border-2 justify-center">
-            <div className="flex gap-6 justify-between">
-              <div>
-                <h2 className="text-lg font-medium">Total Clicks</h2>
-                <h1 className="text-lg font-semibold">
-                  {isLoading
-                    ? "Loading..."
-                    : error
-                      ? "Unable to load analytics"
-                      : totalClicks}
-                </h1>
+        <div className="w-full flex flex-col gap-2 items-start rounded-md p-6 bg-(--teal) text-(--white) shadow-xl">
+          <h1 className="flex gap-2 items-center text-2xl font-bold">
+            <ChartNoAxesColumnIncreasing size="24px" strokeWidth="4" />
+            Analytics Overview
+          </h1>
+          <div className="w-full rounded-md p-2 flex flex-col gap-6 justify-center">
+            <div className="w-full flex gap-6 justify-between border-b-2 border-(--border-gray) px-2 py-4">
+              <div className="w-full flex gap-4 items-center border-r-2 border-(--border-gray)">
+                <MousePointer2 size="45px" fill="white" />
+                <div className="flex flex-col gap-2 justify-center">
+                  <h2 className="text-lg font-medium">Total Clicks</h2>
+                  <h1 className="text-2xl font-bold">
+                    {isLoading
+                      ? "Loading..."
+                      : error
+                        ? "Unable to load analytics"
+                        : totalClicks}
+                  </h1>
+                </div>
               </div>
-              <div>
-                <h2 className="text-lg font-medium">Active Links</h2>
-                <h1 className="text-lg font-semibold">
-                  {isLoading
-                    ? "Loading..."
-                    : error
-                      ? "Unable to load analytics"
-                      : totalLinks}
-                </h1>
+              <div className="w-full flex gap-4 items-center">
+                <Link size="45px" strokeWidth="3" />
+                <div className="flex flex-col gap-2 justify-center">
+                  <h2 className="text-lg font-medium">Active Links</h2>
+                  <h1 className="text-2xl font-bold">
+                    {isLoading
+                      ? "Loading..."
+                      : error
+                        ? "Unable to load analytics"
+                        : totalLinks}
+                  </h1>
+                </div>
               </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <h2 className="text-lg font-medium">Top Performing Link</h2>
-              <p className="text-xl font-semibold">
-                {isLoading
-                  ? "Loading..."
-                  : error
-                    ? "Unable to load analytics"
-                    : isObject(topLink)
-                      ? `/${topLink.code} --- ${topLink.clicks} clicks`
-                      : "No Links Yet"}
-              </p>
+            <div className="w-full flex gap-4 items-center p-2">
+              <Trophy size="60px" />
+              <div className="flex flex-col gap-2 justify-center">
+                <h2 className="text-lg font-medium">Top Performing Link</h2>
+                {isLoading ? (
+                  <p className="flex gap-2 items-center text-2xl font-bold">
+                    Loading...
+                  </p>
+                ) : error ? (
+                  <p className="flex gap-2 items-center text-2xl font-bold">
+                    Unable to load analytics
+                  </p>
+                ) : isObject(topLink) ? (
+                  <p className="flex gap-2 items-center text-2xl font-bold">
+                    /{topLink.code} <Minus /> {topLink.clicks} clicks
+                  </p>
+                ) : (
+                  "No Links Yet"
+                )}
+              </div>
             </div>
           </div>
         </div>
-        <div className=" w-full flex flex-col gap-2 items-start rounded-md p-6">
-          <h1 className="text-2xl font-bold">Click Activity</h1>
-          <div className="w-full h-80 flex flex-col justify-center items-center p-10 border-2 rounded-md gap-4">
-            <h1 className="text-2xl font-bold">Clicks — Last 7 Days</h1>
+        <div className=" w-full flex flex-col gap-2 items-start rounded-md pt-6 shadow-xl bg-(--teal)">
+          <h1 className="flex gap-2 items-center px-6 mb-4 text-2xl font-bold text-white">
+            <ChartNoAxesCombined size="24px" />
+            Click Activity
+          </h1>
+          <div className="w-full h-96 flex flex-col justify-center items-center p-6 gap-4 bg-(--white) rounded-b-md">
+            <h1 className="flex gap-2 items-center text-2xl font-bold">
+              Clicks <Minus /> Last 7 Days
+            </h1>
 
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -165,11 +197,35 @@ function AnalyticsPage() {
                   bottom: 5,
                 }}
               >
-                <CartesianGrid />
-                <XAxis dataKey="date" />
-                <YAxis width="auto" />
+                <CartesianGrid
+                  vertical={false}
+                  stroke="#e5e7eb"
+                  strokeWidth={2}
+                />
+                <XAxis
+                  dataKey="date"
+                  tickLine={false}
+                  tick={{ fontSize: 18, fontWeight: 500, fill: "#111827" }}
+                />
+                <YAxis
+                  width="auto"
+                  type="number"
+                  domain={[
+                    0,
+                    (dataMax) => Math.max(12, Math.ceil(dataMax / 4) * 4),
+                  ]}
+                  tickCount={4}
+                  allowDataOverflow
+                  allowDecimals={false}
+                  tickLine={false}
+                  tick={{ fontSize: 18, fontWeight: 500, fill: "#111827" }}
+                />
                 <Tooltip />
-                <Bar dataKey="clicks" radius={[10, 10, 0, 0]} />
+                <Bar
+                  dataKey="clicks"
+                  fill="var(--teal)"
+                  radius={[10, 10, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -253,10 +309,10 @@ function AnalyticsPage() {
                         ({ id, referrer, clickedAt, userAgent }) => (
                           <tr key={id} className="group">
                             <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 underline">
-                              {referrer}
+                              <a href={referrer}>{referrer}</a>
                             </td>
                             <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
-                              {userAgent}
+                              {parseUserAgent(userAgent)}
                             </td>
                             <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
                               {convertToDate(clickedAt)}
@@ -318,10 +374,10 @@ function AnalyticsPage() {
                             >{`${API_BASE_URL}/${code}`}</a>
                           </td>
                           <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 underline">
-                            {referrer}
+                            <a href={referrer}>{referrer}</a>
                           </td>
                           <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
-                            {user_agent}
+                            {parseUserAgent(user_agent)}
                           </td>
                           <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0">
                             {convertToDate(clicked_at)}
