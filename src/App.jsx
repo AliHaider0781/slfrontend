@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { ClerkProvider } from "@clerk/react";
 import NavBarLayout from "./components/NavBarLayout";
 import DashboardPage from "./pages/DashboardPage";
@@ -27,6 +28,7 @@ function App() {
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+          <Analytics />
         </BrowserRouter>
       </LinkProvider>
     </ClerkProvider>
