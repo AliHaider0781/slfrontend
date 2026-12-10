@@ -3,14 +3,17 @@ import {
   Link2,
   TrendingUp,
   Calendar,
-  X,
   ArrowRight,
+  Settings2,
 } from "lucide-react";
+
 import { useLink } from "../hooks/useLink";
 import { useEffect, useState } from "react";
 import { useAuth } from "@clerk/react";
 import API_BASE_URL from "../api/api";
 import convertToDate from "../utils/convertToDate";
+import ToastNotification from "../components/ToastNotification";
+import CopyButton from "../components/CopyButton";
 
 function DashboardPage() {
   const [newLink, setNewLink] = useState("");
@@ -56,6 +59,12 @@ function DashboardPage() {
       setIsCreating(true);
       const token = await getToken();
 
+      if (!token) {
+        setAlertMessage("Your session has expired. Please sign in again.");
+        setShowAlert(true);
+        return;
+      }
+
       const response = await fetch(postEndpoint, {
         method: "POST",
         headers: {
@@ -89,25 +98,16 @@ function DashboardPage() {
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [showAlert]);
+  }, [showAlert, alertMessage]);
 
   return (
     <div className="w-full min-w-0 flex flex-col items-center gap-8">
       <div className="w-full min-w-0 px-4 py-2 sm:px-6 flex flex-col gap-6">
         {showAlert && (
-          <div
-            role="status"
-            className="w-full flex items-center justify-between gap-4 bg-(--teal) text-(--white) p-4 rounded-md"
-          >
-            <span className="min-w-0 wrap-break-word">{alertMessage}</span>
-            <button
-              onClick={() => setShowAlert(false)}
-              className="shrink-0 text-(--white) transition duration-300 hover:text-(--white)/60"
-              aria-label="Close notification"
-            >
-              <X />
-            </button>
-          </div>
+          <ToastNotification
+            message={alertMessage}
+            onClose={() => setShowAlert(false)}
+          />
         )}
 
         <div className="w-full min-w-0 px-5 py-6 sm:px-8 bg-(--white) flex flex-col justify-center items-start gap-5 border-[3px] border-(--teal) rounded-lg shadow-lg">
@@ -177,7 +177,7 @@ function DashboardPage() {
               <thead>
                 <tr>
                   <th
-                    colSpan={4}
+                    colSpan={5}
                     className="p-4 text-left border-b-2 border-(--border-gray) text-xl sm:text-2xl"
                   >
                     Recent Links
@@ -199,7 +199,7 @@ function DashboardPage() {
                     </div>
                   </th>
 
-                  <th className="p-3 text-left border-b-2 border-(--border-gray)">
+                  <th className="p-3 text-center border-b-2 border-(--border-gray)">
                     <div className="flex items-center gap-2">
                       <TrendingUp className="shrink-0" />
                       Clicks
@@ -212,6 +212,12 @@ function DashboardPage() {
                       Created Date
                     </div>
                   </th>
+                  <th className="p-3 text-center border-b-2 border-(--border-gray)">
+                    <div className="flex items-center gap-2">
+                      <Settings2 />
+                      Actions
+                    </div>
+                  </th>
                 </tr>
               </thead>
 
@@ -219,7 +225,7 @@ function DashboardPage() {
                 {isLoading ? (
                   <tr>
                     <td
-                      colSpan={4}
+                      colSpan={5}
                       className="p-6 text-center text-(--slate-gray)"
                     >
                       Loading Links...
@@ -228,7 +234,7 @@ function DashboardPage() {
                 ) : error ? (
                   <tr>
                     <td
-                      colSpan={4}
+                      colSpan={5}
                       className="p-6 text-center text-(--slate-gray)"
                     >
                       Unable to load links. Please try again.
@@ -260,19 +266,24 @@ function DashboardPage() {
                           </a>
                         </td>
 
-                        <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 tabular-nums">
+                        <td className="p-3 text-center border-b-2 border-(--border-gray) group-last:border-b-0 tabular-nums">
                           {clicks}
                         </td>
 
                         <td className="p-3 text-left border-b-2 border-(--border-gray) group-last:border-b-0 whitespace-nowrap">
                           {convertToDate(createdAt)}
                         </td>
+                        <td className="p-3 text-center border-b-2 border-(--border-gray) group-last:border-b-0 whitespace-nowrap">
+                          <div className="flex justify-center items-center gap-4">
+                            <CopyButton code={code} />
+                          </div>
+                        </td>
                       </tr>
                     ))
                 ) : (
                   <tr>
                     <td
-                      colSpan={4}
+                      colSpan={5}
                       className="p-6 text-center text-(--slate-gray)"
                     >
                       No links yet.
