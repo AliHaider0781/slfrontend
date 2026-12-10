@@ -1,6 +1,6 @@
 # Shortly: Frontend
 
-![Shortly logo](public/assets/shortly-logo.png)
+<img src="public/assets/shortly-logo-white.png" alt="Shortly logo" width="140" />
 
 <h3>Shorten links. Manage them. Understand their performance.</h3>
 
