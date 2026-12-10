@@ -1,229 +1,222 @@
-# Shortly — Frontend
+# Shortly: Frontend
 
-\<p align="center">
-&#x20; \<img src="public/assets/shortly-logo.png" alt="Shortly Logo" width="190" />
-\</p>
+![Shortly logo](public/assets/shortly-logo.png)
 
-\<h3 align="center">Shorten links. Manage them. Understand their performance.\</h3>
+<h3>Shorten links. Manage them. Understand their performance.</h3>
 
-\<p align="center">
-&#x20; A full-stack URL shortening application with an authenticated dashboard, link management, and click analytics.
-\</p>
+A full-stack URL shortener with an authenticated dashboard, link management, and per-link click analytics.
 
-\<p align="center">
-&#x20; \<a href="[https://shortly-frontend-rose.vercel.app](https://shortly-frontend-rose.vercel.app)">Live Application\</a> ·
-&#x20; \<a href="[https://github.com/AliHaider0781/slbackend](https://github.com/AliHaider0781/slbackend)">Backend Repository\</a>
-\</p>
+This repository is the **React frontend**. The backend lives in a [separate FastAPI repo](https://github.com/AliHaider0781/slbackend).
+
+[**Live Application**](https://shortly-frontend-rose.vercel.app) · [**Backend Repository**](https://github.com/AliHaider0781/slbackend) · [**Report a Bug**](https://github.com/AliHaider0781/slfrontend/issues)
+
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Clerk](https://img.shields.io/badge/Clerk_Auth-6C47FF?style=for-the-badge&logo=clerk&logoColor=white)
+![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on_Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+<div align="center">
+  <img src="public/images/onboardingpage.png" alt="Shortly landing page" width="880" />
+</div>
 
 ---
 
-## Overview
+## At a Glance
 
-Shortly is a full-stack URL shortening application that allows authenticated users to create, organize, and monitor shortened URLs through a centralized dashboard.
+- **Complete product, not a demo.** Authentication, link creation, management, and analytics, deployed and live.
+- **Decoupled architecture.** React SPA on Vercel talking to an independently deployed FastAPI + PostgreSQL backend.
+- **Analytics that mean something.** Seven-day click chart, per-link drill-down, and parsed browser, OS, and referrer data for every click.
+- **Production habits.** Error monitoring, web analytics, SPA routing config, secret hygiene, and a dependency audit.
 
-Rather than stopping at basic URL redirection, the application provides a complete link-management experience. Users can view their links, monitor click activity, inspect individual link performance, and understand where their traffic originates.
+## Contents
 
-The frontend is built with React and communicates with a separately deployed FastAPI backend. Clerk handles authentication, while shared application state keeps link and analytics data accessible across the dashboard.
+[Screenshots](#screenshots) · [Features](#features) · [Engineering Highlights](#engineering-highlights) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Project Structure](#project-structure) · [Getting Started](#getting-started) · [Deployment](#deployment) · [Project Status](#project-status) · [Author](#author)
 
-The project demonstrates the development of a complete client-side application, including authentication integration, API communication, state management, data visualization, error monitoring, and production deployment.
+---
 
-## Live Application
+## Screenshots
 
-[**Open Shortly**](https://shortly-frontend-rose.vercel.app)
+<div align="center">
+  <img src="public/images/dashboard.png" alt="Dashboard with link creation, stats and recent links" width="880" />
+  <br />
+  <sub><b>Dashboard:</b> create links, see key stats, copy or delete recent links</sub>
+</div>
 
-The application is deployed on Vercel and communicates with its independently deployed backend.
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="public/images/analyticsoverview.png" alt="Analytics overview" />
+      <br /><sub><b>Analytics overview:</b> total clicks, active links, top performer</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="public/images/clickactivity.png" alt="Seven-day click activity chart" />
+      <br /><sub><b>Click activity:</b> daily clicks over the last 7 days</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="public/images/individuallink.png" alt="Individual link analytics" />
+      <br /><sub><b>Per-link analytics:</b> pick any link and inspect its performance</sub>
+    </td>
+    <td align="center">
+      <img src="public/images/recentclicks.png" alt="Recent click activity" />
+      <br /><sub><b>Recent activity:</b> browser, OS and timestamp for each click</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="public/images/linkpage.png" alt="Link management page" />
+      <br /><sub><b>Link management:</b> every link, its clicks and creation date</sub>
+    </td>
+    <td align="center">
+      <img src="public/images/deletedialog.png" alt="Delete confirmation dialog" />
+      <br /><sub><b>Safe deletes:</b> destructive actions need confirmation</sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Features
 
-### 1. Authentication & Onboarding
+### Authentication & Onboarding
 
-- Dedicated onboarding and landing experience.
-- Clerk-powered sign-in and sign-up.
-- Authenticated and signed-out interface states.
-- User account controls through Clerk's UserButton component.
+- Landing and onboarding experience for signed-out visitors.
+- Clerk-powered sign-in and sign-up with distinct signed-in and signed-out interface states.
+- Account controls through Clerk's `UserButton`.
 
-### 2. Dashboard
+### Dashboard
 
-A centralized overview of a user's shortened URLs and their performance.
+A single view of everything a user owns.
 
 - Create shortened URLs directly from the dashboard.
-- View total clicks across owned links.
-- Monitor the number of active links.
-- Identify the top-performing link.
-- Browse the five most recently displayed links.
-- Copy short URLs and delete existing links.
-- Loading, error, and empty states.
-- User feedback through toast notifications.
+- At-a-glance stats: **total clicks**, **active links**, and the **top-performing link**.
+- Quick list of recent links with one-click **copy** and **delete**.
+- Loading, error, and empty states, with toast feedback on every action.
 
-### 3. Link Management
+### Link Management
 
-A dedicated page for managing the user's complete link collection.
+- Full list of the user's links with original URL, short URL, click count, and creation date.
+- Copy to clipboard with visual confirmation.
+- Delete behind a **confirmation dialog**, with data refreshing automatically afterward.
 
-- View all created links.
-- Access original and shortened URLs.
-- View individual click counts.
-- See link creation dates.
-- Copy shortened URLs to the clipboard.
-- Delete links through a confirmation dialog.
-- Automatically refresh link data after deletion.
+### Analytics
 
-### 4. Analytics Dashboard
+- **Overview:** total clicks, active links, and top-performing link.
+- **Click activity:** daily click totals for the last seven days, charted with Recharts.
+- **Per-link drill-down:** select any link to inspect its URLs, total clicks, creation date, and individual click records.
+- **Click details:** referrer, browser, operating system, and timestamp for each click.
+- **Recent activity:** the five most recent clicks across all of the user's links.
 
-A dedicated analytics interface that turns recorded click activity into useful information.
+### Experience & Monitoring
 
-#### Performance overview
-
-- Total clicks.
-- Active links.
-- Top-performing link.
-
-#### Click activity
-
-- Visualize click activity over the last seven days.
-- Display daily click totals using Recharts.
-
-#### Individual link analytics
-
-- Select a specific shortened URL.
-- Inspect its original and shortened URLs.
-- View its total clicks and creation date.
-- Examine individual click records.
-
-#### Click details
-
-- Referrer information.
-- Browser identification.
-- Operating system identification.
-- Click timestamps.
-
-#### Recent activity
-
-- Review the five most recent click records across the user's links.
-
-### 5. User Experience
-
-- Responsive dashboard and navigation layouts.
-- Reusable interface components.
-- Loading, error, and empty-state handling.
-- Confirmation dialogs for destructive actions.
-- Clipboard feedback and toast notifications.
-- Consistent visual styling with Tailwind CSS.
-
-### 6. Monitoring
-
-- Sentry integration for frontend error monitoring.
-- Vercel Web Analytics for application usage insights.
-- React error boundary and runtime error handlers.
+- Responsive layouts for dashboard and navigation, styled consistently with Tailwind CSS.
+- Reusable components for copy, delete, navigation, and toast notifications.
+- **Sentry** for frontend error monitoring, **Vercel Web Analytics** for usage insight, plus a React error boundary and runtime error handlers.
 
 ---
 
-## Technology Stack
+## Engineering Highlights
 
-| Technology         | Role                                          |
-| ------------------ | --------------------------------------------- |
-| React 19           | Frontend UI and component architecture        |
-| JavaScript         | Application logic                             |
-| Vite               | Development environment and production builds |
-| Tailwind CSS 4     | Styling and responsive layouts                |
-| React Router       | Client-side routing                           |
-| Clerk              | Authentication and session management         |
-| React Context API  | Shared application state                      |
-| Custom React Hooks | Reusable state access                         |
-| Recharts           | Analytics charts and visualization            |
-| Lucide React       | Interface icons                               |
-| Inter              | Application typography                        |
-| Sentry             | Error monitoring                              |
-| Vercel Analytics   | Web analytics                                 |
-| Vercel             | Hosting and deployment                        |
+The decisions behind the code, not just the feature list.
 
-## Application Architecture
+| Area                                | Approach                                                                                                                                                                                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Single source of truth for data** | A shared `LinkProvider` (React Context) fetches the user's links, then requests click statistics for each one and merges them into enriched link objects. Pages read this through a custom `useLink` hook instead of each re-implementing retrieval. |
+| **Predictable refresh**             | The context exposes a refresh mechanism, so deleting a link updates the dashboard, link list, and analytics together without a page reload.                                                                                                          |
+| **Authenticated API layer**         | Clerk session tokens are attached to protected requests. The backend verifies the token and enforces user ownership, so the client is never trusted to decide who can see what.                                                                      |
+| **Turning raw data into insight**   | A `parseUserAgent` utility converts raw user-agent strings into readable browser and OS values, and `convertToDate` normalizes timestamps for display and charting.                                                                                  |
+| **Resilient UX**                    | Every async view has loading, error, and empty states. Destructive actions require confirmation, and outcomes surface as toast notifications.                                                                                                        |
+| **Observability**                   | Sentry is initialized early via `instrument.js`, backed by an error boundary and runtime handlers, so production failures are visible instead of silent.                                                                                             |
+| **Deployment correctness**          | A Vercel rewrite sends client-side routes to the React entry point, so deep links like `/dashboard`, `/links`, and `/analytics` work on direct access and refresh.                                                                                   |
+| **Secret hygiene**                  | Only publishable keys and the API base URL live in frontend env vars. Secret keys and database credentials stay server-side.                                                                                                                         |
 
-Shortly follows a decoupled frontend/backend architecture.
+---
 
-The frontend is responsible for the user interface, authentication experience, client-side routing, application state, API requests, and analytics presentation.
+## Architecture
 
-The backend handles URL generation, redirection, authentication verification, database operations, and click-event collection.
+Shortly is split into a client application and an independent API.
 
-### Data Flow
+```mermaid
+flowchart LR
+    U([User]) --> F["React 19 SPA<br/>Vite · Tailwind · React Router"]
+    F <-->|"sign-in and session token"| C["Clerk"]
+    F -->|"authenticated REST requests"| B["FastAPI backend"]
+    B --> D[("PostgreSQL")]
+```
 
-The application uses Clerk to obtain authenticated session tokens. These tokens are attached to protected API requests.
+**Frontend responsibilities:** UI, authentication experience, client-side routing, shared state, API requests, and analytics presentation.
+**Backend responsibilities:** URL generation and redirection, token verification, database operations, and click-event collection.
 
-The shared `LinkProvider` retrieves the authenticated user's links and then requests click statistics for each link. The resulting data is enriched with click counts and individual click records before being exposed through the `useLink` hook.
+### Request flow
 
-Dashboard, link-management, and analytics pages consume this shared data rather than independently implementing the entire retrieval process.
+1. The user authenticates through Clerk.
+2. The frontend obtains a session token.
+3. Authenticated requests go to the FastAPI backend.
+4. The backend verifies the token and enforces ownership.
+5. Link and click data come back to the frontend.
+6. The frontend organizes and renders it across the dashboard, links page, and analytics page.
 
-**High-level request flow:**
+---
 
-1. User authenticates through Clerk.
-2. Frontend obtains a session token.
-3. Frontend sends authenticated requests to the FastAPI backend.
-4. Backend verifies the token and enforces user ownership.
-5. Backend returns link and click data.
-6. Frontend organizes and displays the returned information.
+## Tech Stack
+
+| Technology                     | Role                                  |
+| ------------------------------ | ------------------------------------- |
+| **React 19**                   | UI and component architecture         |
+| **JavaScript**                 | Application logic                     |
+| **Vite**                       | Dev environment and production builds |
+| **Tailwind CSS 4**             | Styling and responsive layouts        |
+| **React Router**               | Client-side routing                   |
+| **Clerk**                      | Authentication and session management |
+| **Context API + custom hooks** | Shared application state              |
+| **Recharts**                   | Analytics visualization               |
+| **Lucide React**               | Icons                                 |
+| **Sentry**                     | Error monitoring                      |
+| **Vercel Analytics**           | Web analytics                         |
+| **Vercel**                     | Hosting and deployment                |
+
+---
 
 ## Project Structure
 
 ```text
 slfrontend/
-│
 ├── public/
-│   └── assets/
-│       ├── hero-bg-main.jpg
-│       ├── link-icon.png
-│       └── shortly-logo.png
-│
+│   ├── assets/                 # Logo, icons, hero background
+│   └── images/                 # README screenshots
 ├── src/
 │   ├── api/
-│   │   └── api.js
-│   │
+│   │   └── api.js              # Centralized backend base URL config
 │   ├── components/
 │   │   ├── CopyButton.jsx
 │   │   ├── DeleteButton.jsx
 │   │   ├── NavBarLayout.jsx
 │   │   └── ToastNotification.jsx
-│   │
 │   ├── context/
-│   │   └── LinkContext.jsx
-│   │
+│   │   └── LinkContext.jsx     # LinkProvider: shared link + click data
 │   ├── hooks/
-│   │   └── useLink.jsx
-│   │
+│   │   └── useLink.jsx         # Access to shared link state
 │   ├── pages/
-│   │   ├── AnalyticsPage.jsx
+│   │   ├── OnboardingPage.jsx
 │   │   ├── DashboardPage.jsx
 │   │   ├── LinksPage.jsx
-│   │   ├── NotFoundPage.jsx
-│   │   └── OnboardingPage.jsx
-│   │
+│   │   ├── AnalyticsPage.jsx
+│   │   └── NotFoundPage.jsx
 │   ├── utils/
 │   │   ├── convertToDate.js
 │   │   └── parseUserAgent.js
-│   │
-│   ├── App.jsx
-│   ├── index.css
-│   ├── instrument.js
+│   ├── App.jsx                 # Routing
+│   ├── instrument.js           # Sentry initialization
 │   └── main.jsx
-│
-├── .gitignore
 ├── eslint.config.js
-├── index.html
-├── package.json
-├── package-lock.json
-├── vercel.json
+├── vercel.json                 # SPA rewrites
 └── vite.config.js
 ```
-
-### Architecture Highlights
-
-| Layer           | Responsibility                                         |
-| --------------- | ------------------------------------------------------ |
-| Pages           | Application screens and feature-specific UI            |
-| Components      | Reusable interface elements and actions                |
-| Context         | Shared link data, loading state, and refresh mechanism |
-| Hooks           | Access to shared application state                     |
-| API             | Centralized backend base URL configuration             |
-| Utilities       | Date formatting and user-agent parsing                 |
-| Instrumentation | Sentry initialization                                  |
 
 ---
 
@@ -231,117 +224,101 @@ slfrontend/
 
 ### Prerequisites
 
-- Node.js
-- npm
-- Git
-- A Clerk application
-- A running Shortly backend
+- Node.js and npm
+- A [Clerk](https://clerk.com) application
+- A running instance of the [Shortly backend](https://github.com/AliHaider0781/slbackend)
 
-### 1. Clone the repository
+### Setup
 
 ```bash
+# 1. Clone
 git clone https://github.com/AliHaider0781/slfrontend.git
 cd slfrontend
-```
 
-### 2. Install dependencies
-
-```bash
+# 2. Install dependencies
 npm install
+
+# 3. Configure environment (see below)
+#    create .env.local in the project root
+
+# 4. Start the dev server
+npm run dev
 ```
 
-### 3. Configure environment variables
+### Environment variables
 
-Create a `.env.local` file in the project root.
+Create `.env.local`:
 
 ```env
 VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 VITE_API_BASE_URL=http://127.0.0.1:8001
 ```
 
-**Environment variables:**
+| Variable                     | Description                                         |
+| ---------------------------- | --------------------------------------------------- |
+| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk publishable key used by the frontend          |
+| `VITE_API_BASE_URL`          | Base URL of the Shortly backend (local or deployed) |
 
-| Variable                     | Description                                |
-| ---------------------------- | ------------------------------------------ |
-| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk publishable key used by the frontend |
-| `VITE_API_BASE_URL`          | Base URL of the Shortly backend            |
+> Never put Clerk secret keys or database credentials in frontend environment variables.
 
-For local development, point the API URL to your running local backend. For production, configure the deployed backend URL through the Vercel environment settings.
-
-Never place Clerk secret keys or database credentials in frontend environment variables.
-
-### 4. Start the development server
-
-```bash
-npm run dev
-```
-
-Vite will display the local development address in your terminal.
-
-### 5. Build for production
-
-```bash
-npm run build
-```
-
-The production-ready frontend is generated inside the `dist/` directory.
-
-### 6. Preview the production build
-
-```bash
-npm run preview
-```
-
----
-
-## Available Scripts
+### Scripts
 
 | Command           | Description                          |
 | ----------------- | ------------------------------------ |
 | `npm run dev`     | Start the Vite development server    |
-| `npm run build`   | Generate a production build          |
+| `npm run build`   | Create a production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint`    | Run ESLint checks                    |
 
+---
+
 ## Deployment
 
-The frontend is deployed on **Vercel**, with the GitHub repository serving as its deployment source.
+The frontend is deployed on **Vercel**, with this GitHub repository as the deployment source. The backend is deployed independently.
 
-The application uses a Vercel rewrite configuration to direct client-side routes to the React entry point, allowing routes such as `/dashboard`, `/links`, and `/analytics` to work when accessed directly.
+- `vercel.json` rewrites client-side routes to the React entry point so direct navigation and refresh work on every route.
+- Production configuration (Clerk publishable key and deployed API URL) is managed through Vercel environment settings.
 
-Production environment configuration includes the Clerk publishable key and deployed backend API base URL.
+**Production:** [shortly-frontend-rose.vercel.app](https://shortly-frontend-rose.vercel.app)
 
-**Production URL:**
-[https://shortly-frontend-rose.vercel.app](https://shortly-frontend-rose.vercel.app)
+---
+
+## Project Status
+
+- ✅ Frontend and backend deployed and connected
+- ✅ Clerk authentication integrated
+- ✅ Link creation, management, and deletion
+- ✅ Click analytics and charts
+- ✅ Sentry error monitoring and Vercel Web Analytics
+- ✅ Dependency audit completed and production build verified
+
+**Known limitation:** the live deployment currently uses a Clerk _Development_ instance. A Clerk _Production_ instance requires a custom domain, which is the next planned step.
+
+### Roadmap
+
+- [ ] Custom domain and Clerk Production instance
+- [ ] Automated tests for the data layer and key user flows
+
+---
 
 ## Related Project
 
-Shortly's backend is maintained in a separate repository.
-
-[**Shortly Backend — GitHub Repository**](https://github.com/AliHaider0781/slbackend)
-
-The backend is built with Python and FastAPI and is responsible for authentication verification, URL operations, PostgreSQL persistence, redirection, and click tracking.
+**[Shortly Backend](https://github.com/AliHaider0781/slbackend)** is built with Python and FastAPI. It handles token verification, URL operations, PostgreSQL persistence, redirection, and click tracking.
 
 ---
 
-## Current Project Status
+## Author
 
-- Frontend deployed and accessible.
-- Backend deployed separately.
-- Clerk authentication integrated.
-- Link creation and management implemented.
-- Click analytics integrated.
-- Frontend error monitoring configured.
-- Vercel Web Analytics integrated.
-- Frontend dependency audit completed.
-- Production build verified.
+<div align="center">
 
-**Authentication deployment note:** The currently deployed Clerk configuration uses a Development instance. A dedicated Clerk Production instance has not yet been configured because the current deployment does not have a custom domain.
+**Ali Haider** · Full-Stack Developer
 
----
+I build complete, deployed applications and care about clean architecture and a polished user experience.
 
-\<p align="center">
-&#x20; \<strong>Shortly\</strong>
-&#x20; \<br />
-&#x20; A full-stack project focused on link management, analytics, and practical application development.
-\</p>
+[![GitHub](https://img.shields.io/badge/GitHub-AliHaider0781-181717?style=for-the-badge&logo=github)](https://github.com/AliHaider0781)
+
+**Open to full-time, remote, and freelance opportunities.**
+
+⭐ If this project was useful or interesting, a star on the repo is appreciated.
+
+</div>

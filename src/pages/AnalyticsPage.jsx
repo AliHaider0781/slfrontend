@@ -513,7 +513,7 @@ function AnalyticsPage() {
                               rel="noopener noreferrer"
                               className="text-(--teal) underline font-semibold"
                             >
-                              {`${API_BASE_URL}/${code}`}
+                              {`https://shortly.com/${code}`}
                             </a>
                           </td>
 
