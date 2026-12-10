@@ -14,6 +14,7 @@ import API_BASE_URL from "../api/api";
 import convertToDate from "../utils/convertToDate";
 import ToastNotification from "../components/ToastNotification";
 import CopyButton from "../components/CopyButton";
+import DeleteButton from "../components/DeleteButton";
 
 function DashboardPage() {
   const [newLink, setNewLink] = useState("");
@@ -276,6 +277,14 @@ function DashboardPage() {
                         <td className="p-3 text-center border-b-2 border-(--border-gray) group-last:border-b-0 whitespace-nowrap">
                           <div className="flex justify-center items-center gap-4">
                             <CopyButton code={code} />
+                            <DeleteButton
+                              code={code}
+                              onDeleted={refresh}
+                              onNotify={(message) => {
+                                setAlertMessage(message);
+                                setShowAlert(true);
+                              }}
+                            />
                           </div>
                         </td>
                       </tr>
